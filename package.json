@@ -1,6 +1,6 @@
 {
   "name": "dsh-pet",
-  "version": "0.3.7-custom.5",
+  "version": "0.3.7-custom.6",
   "description": "【桌面增强定制版】吃白饭的蓝色大肥鱼，赖在 DeepSeek Harness 里不走了。平时爱玩魔方、爱吃各种零食、偶尔打个盹，闲不住就在桌面上溜达两圈，被你拖来甩去也照旧赖着；你忙起来它跟着忙前忙后，也会帮你打理余额钱包，闲下来爱碎碎念，还乐意陪你唠两句。",
   "dshLocalFork": {
     "base": "dsh-pet@0.3.6",
@@ -24,8 +24,8 @@
       "install": "dsh plugin --profile desktop add github:jdt177/dsh-tools-menu"
     },
     "versionNote": "0.3.7-custom.4 > 上游 0.3.6：定制版自持版本号且**不低于官方版** —— 0.3.6-custom.x 在 semver 里小于 0.3.6，会让装了官方版的人一直看到更新提示，所以不再使用 0.3.6-* 前缀。",
-    "keepsVersionOf": "0.3.7-custom.4",
-    "version": "0.3.7-custom.5"
+    "keepsVersionOf": "0.3.7-custom.5",
+    "version": "0.3.7-custom.6"
   },
   "icon": "assets/logo.png",
   "keywords": [
@@ -104,7 +104,8 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.12.0",
+    "dsh": "^0.3.0-rc.1"
   },
   "dependencies": {
     "@electron-internal/extract-zip": "^1.0.5",
@@ -117,9 +118,7 @@
     },
     "compatibility": {
       "dshReleases": {
-        "0.1.7-rc.2": "incompatible",
-        "0.2.0-rc.1": "compatible",
-        "0.2.0-rc.2": "compatible"
+        "0.3.0-rc.1": "compatible"
       }
     },
     "client": {
@@ -131,23 +130,23 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/dsh-agent-default-model": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-connection": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-primitives": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-commands": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-credentials": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-home-paths": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-host-webserver": "^0.2.0-rc.1",
-    "@deepseek-ai/dsh-llm": "^0.2.0-rc.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@deepseek-ai/dsh-agent-default-model": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-commands": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-host-webserver": "^0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.3.0-rc.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.2.0",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
+    "@types/react": "~19.3",
+    "@types/react-dom": "~19.3",
     "eslint": "^10.9.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "js-yaml": "^5.4.2",

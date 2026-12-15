@@ -1185,6 +1185,11 @@ export function apply(ctx: any): void {
       ctx.webServer.register({
         kind: 'prefix',
         path: ROUTE_PREFIX,
+        // DSH 0.2.2-rc.2 起 webServer 路由默认 auth: 'required'。桌面 Helper 有一组不带
+        // Cookie 的回环 HTTP 请求（/config、/autohide、/show、/hide 等——自定义自动隐藏
+        // 功能没法走 bridge 协议），不显式放行会收到 401/503，自动隐藏与显隐同步随之失效。
+        // 这条前缀路由在旧版默认就是公开的；显式声明以免升级后默认值把它变成私有路由。
+        auth: 'anonymous',
         handler: async (req: IncomingMessage, res: ServerResponse) => {
           try {
             const body = req.method === 'PUT' || req.method === 'POST' ? await readBody(req) : undefined;
